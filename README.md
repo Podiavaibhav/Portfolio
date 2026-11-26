@@ -1,70 +1,111 @@
-# Vaibhav Deep Singh — portfolio
+# Vaibhav Deep Singh — Portfolio
 
-A single-page, statically exported portfolio for an AI/ML student. It presents work as measured, readable case studies rather than a grid of cards.
+A personal portfolio documenting my journey as a Computer Science undergraduate, showcasing selected engineering projects, research experiences, technical skills, and things I've built along the way.
 
-## The idea
+🌐 **Live Website:** [View Portfolio](https://portfolio-inky-zeta-37.vercel.app/)
 
-Most portfolios show a list of cards. This one borrows its signature moment from the annotation-QA project: the hero flies detection boxes in from outside its own text in a raw state — one box shifted, one mislabelled, one resized, one missing, one duplicated — then corrects them into "after QA" and lets them leave again, looping without a control. The same idea returns as a small generated-shapes demo in the first case study, and the warehouse project gets a query-plan switch that compares sequential and index scans on a log scale.
+---
 
-## Run it
+## About
+
+I'm a Computer Science and Engineering undergraduate at Bundelkhand Institute of Engineering and Technology (BIET), Jhansi, graduating in 2027.
+
+I'm interested in solving complex problems through software, experimentation, and engineering. My experience spans software development, machine learning, computer vision, data systems, and applied research.
+
+I've had the opportunity to work on research and engineering projects through internships at:
+
+- **IIT Roorkee**
+- **IIT Bhubaneswar**
+- **Indian Institute of Science (IISc), Bangalore**
+
+This portfolio brings together my projects, professional experiences, technical capabilities, and ongoing work.
+
+## What's Inside
+
+- **Work:** Selected projects, technical implementations, and engineering experiments.
+- **Experience:** Research internships and professional experience.
+- **Skills:** Programming languages, frameworks, tools, and technical competencies.
+- **Contact:** Ways to connect and discuss opportunities.
+
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Framework | Next.js 15, React 19 |
+| Language | TypeScript |
+| Styling | CSS |
+| Animation & Interaction | Lenis |
+| Validation | Zod |
+| Testing | Vitest |
+| Code Quality | ESLint |
+| Deployment | Vercel |
+
+## Getting Started
+
+To run the project locally:
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
 
 ```bash
+git clone https://github.com/Podiavaibhav/Portfolio.git
+cd Portfolio
 npm install
+```
+
+### Development Server
+
+```bash
 npm run dev
 ```
 
-Open http://localhost:3000. The site is a static export: `npm run build` writes `out/`.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Editing the content
+### Available Scripts
 
-Everything lives in `src/content/site.ts`. The file is parsed by `src/content/schema.ts` at build time, so a bad edit fails `npm run check` instead of breaking the page.
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Create production build |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Run TypeScript checks |
+| `npm run test` | Run test suite |
+| `npm run check-content` | Validate portfolio content |
+| `npm run check` | Run the complete validation pipeline |
 
-Fields waiting for real values:
+## Project Structure
 
-| Field | What it needs |
-| --- | --- |
-| `site.photo` | A portrait at `public/profile/vaibhav.jpg`. The circular photo in the hero is hidden until the file exists. |
-| `projects[annotation-qa].mapResults` | `{ original, noisy, cleaned }` mAP50 values between 0 and 1. The bar chart renders only when these are present. |
-| `projects[annotation-qa].links.live` | A live URL, or leave `null`. |
-| `projects[ecommerce-warehouse].links.live` | A live URL, or leave `null`. |
-| `projects[ecommerce-warehouse].benchmark` | Rows of `{ query, beforeMs, afterMs }`. The query-plan demo renders only when this is non-empty. |
-| `site.visuals` | `{ src, alt, title, tool, width, height }` entries. The whole Visuals section stays hidden while the array is empty. |
-| `experience[].certificate` | A PDF file name and label. Each certificate link is hidden until the file exists in `public/certificates/`. |
+```text
+Portfolio/
+├── public/             # Static assets and visuals
+├── scripts/            # Utility and content scripts
+├── src/
+│   ├── app/            # Next.js application routes
+│   ├── components/     # Reusable UI components
+│   ├── content/        # Portfolio content and schema
+│   ├── lib/            # Utilities and application logic
+│   └── styles/         # Design tokens and styles
+├── tests/              # Automated tests
+├── package.json
+└── next.config.mjs
+```
 
-Put the resume PDF at `public/Vaibhav_Deep_Singh_Resume.pdf`. The Resume link is hidden until that file exists. Put internship certificates in `public/certificates/` using the file names in `site.ts` (`Vaibhav_IITR_Certificate.pdf` and `Vaibhav_IITB.pdf`). Put visual images in `public/visuals/` and reference them as `/visuals/name.png`.
+## Deployment
 
-The certificate PDFs currently in `public/certificates/` are typeset text transcriptions of the issued certificates, not scans; replace them with the originals when available. The e-commerce case study uses `public/visuals/ecommerce-warehouse-benchmark.png`, generated from the benchmark table in the project repository. The music case study uses a screenshot of the live site, the reinforcement-learning card uses the project's learning curve, and the colour-extraction case study uses the project's own output figure.
+The portfolio is deployed using [Vercel](https://vercel.com/).
 
-Run `npm run check-content` to see which fields are still empty, which files are missing, and whether a stat number has drifted from the project bullets.
+Production deployments can be triggered through the Vercel CLI or through the connected GitHub repository.
 
-## Deploy to Vercel
+## Connect
 
-Import the repository in Vercel. The framework preset is Next.js; the static export needs no other configuration. Optionally set `SITE_URL` (for example `https://example.com`) in the project environment variables. When it is set, the build adds `metadataBase`, a canonical URL, an absolute Open Graph image URL, `robots.txt` with a sitemap reference, and a one-entry `sitemap.xml`. When it is not set, no domain is invented.
+- **LinkedIn:** [Vaibhav Deep Singh](https://www.linkedin.com/in/podiavaibhav/)
+- **GitHub:** [@Podiavaibhav](https://github.com/Podiavaibhav)
+- **Portfolio:** [portfolio-inky-zeta-37.vercel.app](https://portfolio-inky-zeta-37.vercel.app/)
 
-## Design decisions
+---
 
-- **Dark theme only.** The palette is tuned for a dark, tool-like surface. A light theme is future work, not a hidden toggle.
-- **One scroll library, no animation framework.** Lenis handles smooth scrolling and anchor jumps; it is disabled when reduced motion is requested. The hero canvas, the QA demo and the section reveals use small hooks around `requestAnimationFrame` and `IntersectionObserver`.
-- **Static export.** No server, no database, no API routes, no environment secrets. Deploy the `out/` directory anywhere.
-- **Honesty labels stay.** The demo shapes and the warehouse data are labelled synthetic. Nothing on the page claims more than the resume.
-- **CSS Modules and custom properties.** No utility framework. One easing curve and three durations.
-- **Next.js 15.5 rather than 16.** Next 16's App Router baseline is roughly 165 kB of first-load JavaScript on its own, which leaves no room under the site's 170 kB budget. The 15.5 line keeps the page at 111 kB.
-
-## Commands
-
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the development server. |
-| `npm run build` | Build the static export into `out/`. |
-| `npm run lint` | Run ESLint. |
-| `npm run typecheck` | Run `tsc --noEmit`. |
-| `npm run test` | Run the Vitest suite. |
-| `npm run check-content` | Report empty fields, missing files and number drift. |
-| `npm run check` | Lint, typecheck, test, content check, then build. |
-| `npm run og` | Regenerate `public/og.png` from the SVG template with sharp. |
-
-## Accessibility and motion
-
-The page uses semantic landmarks, one `h1`, ordered headings, a skip link, visible focus rings and 44px touch targets. Colour pairs meet WCAG AA and are checked in the unit tests. The detection canvas is decorative and hidden from assistive technology; every fact it shows is also text.
-
-With `prefers-reduced-motion: reduce`, the hero starts in the clean state, all tweens and reveals are instant or skipped, Lenis is not initialised, and smooth scrolling is disabled.
+*Designed and developed by Vaibhav Deep Singh.*

@@ -5,6 +5,7 @@ import { labelForSection } from "@/lib/sections";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 import { HighlightTarget } from "@/components/Skills/HighlightTarget";
+import { CertificateViewer } from "./CertificateViewer";
 import styles from "./Experience.module.css";
 
 export function Experience() {
@@ -32,6 +33,14 @@ export function Experience() {
                     join(process.cwd(), "public", "certificates", certificate.file),
                   )
                 : false;
+              const certificateImage = certificate
+                ? certificate.file.replace(/\.pdf$/i, ".png")
+                : null;
+              const hasCertificateImage = certificateImage
+                ? existsSync(
+                    join(process.cwd(), "public", "certificates", certificateImage),
+                  )
+                : false;
 
               return (
                 <li key={entry.slug} className={styles.item}>
@@ -53,7 +62,12 @@ export function Experience() {
                       ) : null}
                     </p>
                     <p className={styles.summary}>{entry.summary}</p>
-                    {certificate && hasCertificate ? (
+                    {certificate && hasCertificateImage ? (
+                      <CertificateViewer
+                        src={`/certificates/${certificateImage}`}
+                        alt={`${certificate.label}, ${entry.org}`}
+                      />
+                    ) : certificate && hasCertificate ? (
                       <a
                         className={`mono ${styles.certificate}`}
                         href={`/certificates/${certificate.file}`}

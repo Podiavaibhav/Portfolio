@@ -1,0 +1,202 @@
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: clamp(18px, 2.4vw, 24px);
+  border-top: 1px solid var(--border);
+}
+
+.stage {
+  width: 100%;
+  height: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.object {
+  fill: var(--surface-2);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.one {
+  fill: #191d24;
+}
+
+.two {
+  fill: #1c2029;
+}
+
+.three {
+  fill: #1a1f27;
+}
+
+.four {
+  fill: #1d212a;
+}
+
+.objectLabel {
+  fill: var(--text-muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 14px;
+}
+
+.noisy {
+  --tone: var(--noisy);
+}
+
+.clean {
+  --tone: var(--clean);
+}
+
+.info {
+  --tone: var(--info);
+}
+
+.detection {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 1.5;
+}
+
+.detectionLabel {
+  fill: var(--tone);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.option {
+  position: relative;
+  cursor: pointer;
+}
+
+.option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.option span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  transition:
+    background var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.option:hover span {
+  color: var(--text);
+}
+
+.option input:checked + span {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.option input:focus-visible + span {
+  outline: 2px solid var(--clean);
+  outline-offset: -2px;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.summary li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.summary li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 5px;
+  height: 5px;
+  background: var(--clean);
+}
+
+.caption {
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+.map {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.mapCaption {
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+.mapRows {
+  display: grid;
+  gap: 8px;
+}
+
+.mapRow {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 12px;
+}
+
+.mapLabel {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.mapTrack {
+  display: block;
+  height: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.mapBar {
+  display: block;
+  height: 100%;
+  background: var(--clean);
+}
+
+.mapValue {
+  color: var(--text);
+  font-size: 0.6875rem;
+  text-align: right;
+  text-transform: none;
+}

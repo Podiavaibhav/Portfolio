@@ -1,0 +1,19 @@
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--clean);
+  font-size: 0.6875rem;
+  border-bottom: 1px solid rgb(200 255 62 / 35%);
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.link:hover {
+  border-bottom-color: var(--clean);
+}

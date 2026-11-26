@@ -1,0 +1,8 @@
+.target {
+  scroll-margin-top: 88px;
+  transition: opacity var(--t-base) var(--ease);
+}
+
+.target[data-state="off"] {
+  opacity: 0.45;
+}

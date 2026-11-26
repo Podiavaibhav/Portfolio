@@ -1,0 +1,18 @@
+:root {
+  --bg: #0a0b0d;
+  --surface: #111318;
+  --surface-2: #171a21;
+  --border: #252932;
+  --text: #edeef0;
+  --text-muted: #a0a6b1;
+  --clean: #c8ff3e;
+  --noisy: #ff5c7a;
+  --info: #6bd6ff;
+  --radius: 2px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms;
+  --t-base: 300ms;
+  --t-slow: 650ms;
+  --max-width: 1200px;
+  --gutter: clamp(20px, 5vw, 56px);
+}

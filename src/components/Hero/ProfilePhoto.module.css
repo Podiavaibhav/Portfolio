@@ -1,0 +1,78 @@
+.thumb {
+  flex: none;
+  width: clamp(112px, 15vw, 184px);
+  height: clamp(112px, 15vw, 184px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--surface-2);
+  transition:
+    border-color var(--t-fast) var(--ease),
+    transform var(--t-base) var(--ease);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.thumb:hover {
+  border-color: var(--clean);
+  transform: scale(1.03);
+}
+
+@media (max-width: 560px) {
+  .thumb {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background: rgb(6 7 9 / 88%);
+  backdrop-filter: blur(6px);
+}
+
+.dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.dialog img {
+  width: min(78vw, 460px);
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.close {
+  align-self: flex-end;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  transition:
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.close:hover {
+  border-color: var(--clean);
+  color: var(--clean);
+}

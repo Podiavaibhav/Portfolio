@@ -1,0 +1,85 @@
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: clamp(18px, 2.4vw, 24px);
+  border-top: 1px solid var(--border);
+}
+
+.rows {
+  display: grid;
+  gap: 16px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.query {
+  font-size: 0.9375rem;
+}
+
+.node {
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  color: var(--noisy);
+}
+
+.node[data-on="true"] {
+  color: var(--clean);
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.track {
+  flex: 1;
+  min-width: 0;
+  height: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  background: var(--info);
+  transition: width var(--t-slow) var(--ease);
+}
+
+.time {
+  min-width: 68px;
+  font-size: 0.6875rem;
+  text-align: right;
+  text-transform: none;
+}
+
+.speedup {
+  min-width: 54px;
+  font-size: 0.6875rem;
+  color: var(--clean);
+  text-align: right;
+  text-transform: none;
+}
+
+.caption {
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  text-transform: none;
+}

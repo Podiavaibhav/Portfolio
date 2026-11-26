@@ -1,0 +1,33 @@
+.section {
+  border-top: 1px solid var(--border);
+  padding-block: clamp(44px, 5vw, 72px);
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(28px, 4vw, 48px);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.groupTitle {
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.note {
+  margin-top: clamp(32px, 4vw, 48px);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}

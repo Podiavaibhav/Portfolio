@@ -5,7 +5,7 @@ const content: z.input<typeof siteSchema> = {
   name: "Vaibhav Deep Singh",
   location: "Jhansi, Uttar Pradesh, India",
   email: "podiavaibhav@gmail.com",
-  status: "Open to entry-level AI/ML roles",
+  status: "OPEN TO SOFTWARE / ENGINEERING OPPORTUNITIES",
   links: {
     github: "https://github.com/podiavaibhav",
     linkedin: "https://www.linkedin.com/in/podiavaibhav",
@@ -16,11 +16,11 @@ const content: z.input<typeof siteSchema> = {
   },
   resumeFile: "Vaibhav_Deep_Singh_Resume.pdf",
   hero: {
-    roleLine: "AI/ML  /  Computer Vision  /  Data",
+    roleLine: "SOFTWARE / RESEARCH / ENGINEERING",
     headline:
-      "I build computer vision and data systems, then measure whether they actually work.",
+      "I turn ideas and complex problems into practical systems, then build, test, and improve them.",
     intro:
-      "Computer Science student (B.Tech, 2027) with research internships at IIT Roorkee, IIT Bhubaneswar and IISc Bangalore.",
+      "Computer Science undergraduate at BIET Jhansi (2023–2027), with research and engineering experience at IIT Roorkee, IIT Bhubaneswar, and IISc Bangalore.",
   },
   education: {
     degree: "Bachelor of Technology, Computer Science and Engineering",

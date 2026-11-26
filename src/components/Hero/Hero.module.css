@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  padding-block: clamp(56px, 8vw, 104px) clamp(36px, 4vw, 56px);
+  padding-block: clamp(20px, 3vw, 40px) clamp(36px, 4vw, 56px);
 }
 
 .inner {

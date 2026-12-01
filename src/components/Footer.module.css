@@ -3,10 +3,30 @@
 }
 
 .inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
   padding-block: 28px;
 }
 
 .line {
   color: var(--text-muted);
   font-size: 0.75rem;
+}
+
+.nav {
+  display: flex;
+  gap: 18px;
+}
+
+.link {
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.link:hover {
+  color: var(--clean);
 }

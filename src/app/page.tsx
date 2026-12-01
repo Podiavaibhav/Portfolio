@@ -1,5 +1,5 @@
 import { site } from "@/content/site";
-import { pageSections } from "@/lib/sections";
+import { navSections } from "@/lib/sections";
 import { SITE_URL } from "@/lib/siteUrl";
 import { TopBar } from "@/components/TopBar/TopBar";
 import { HighlightProvider } from "@/components/Skills/HighlightProvider";
@@ -8,12 +8,15 @@ import { Work } from "@/components/Work/Work";
 import { Experience } from "@/components/Experience/Experience";
 import { Skills } from "@/components/Skills/Skills";
 import { Visuals } from "@/components/Visuals/Visuals";
-import { Contact } from "@/components/Contact/Contact";
 
 function PersonJsonLd() {
-  const sameAs = [site.links.github, site.links.linkedin].filter(
-    (value): value is string => value !== null,
-  );
+  const sameAs = [
+    site.links.github,
+    site.links.linkedin,
+    site.links.twitter,
+    site.links.instagram,
+    site.links.discord,
+  ].filter((value): value is string => value !== null);
   const person = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -33,11 +36,9 @@ function PersonJsonLd() {
 }
 
 export default function Page() {
-  const sections = pageSections(site.visuals.length > 0);
-
   return (
     <>
-      <TopBar name={site.name} sections={sections} home />
+      <TopBar name={site.name} sections={navSections(site.visuals.length > 0)} home />
       <HighlightProvider>
         <main id="content" tabIndex={-1}>
           <Hero />
@@ -45,7 +46,6 @@ export default function Page() {
           <Experience />
           <Skills />
           <Visuals />
-          <Contact />
         </main>
         <PersonJsonLd />
       </HighlightProvider>

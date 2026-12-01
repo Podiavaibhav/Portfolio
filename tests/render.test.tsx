@@ -1,9 +1,11 @@
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import Page from "@/app/page";
+import ContactPage from "@/app/contact/page";
 import { site } from "@/content/site";
 
 const html = renderToString(<Page />);
+const contactHtml = renderToString(<ContactPage />);
 
 describe("page render", () => {
   it("contains the name, every project, organisation and skill group", () => {
@@ -32,10 +34,24 @@ describe("page render", () => {
     }
   });
 
-  it("links GitHub and LinkedIn and omits the empty visuals section", () => {
+  it("links the work and contact pages and omits the empty visuals section", () => {
     expect(html).not.toContain('id="visuals"');
-    expect(html).toContain("https://github.com/podiavaibhav");
-    expect(html).toContain("https://www.linkedin.com/in/podiavaibhav");
-    expect(html).toContain("mailto:podiavaibhav@gmail.com");
+    expect(html).toContain('href="/work"');
+    expect(html).toContain('href="/contact"');
+  });
+});
+
+describe("contact page render", () => {
+  it("has exactly one h1 and the direct links", () => {
+    expect(contactHtml.match(/<h1[\s>]/g)).toHaveLength(1);
+    expect(contactHtml).toContain("https://github.com/podiavaibhav");
+    expect(contactHtml).toContain("https://www.linkedin.com/in/podiavaibhav");
+    expect(contactHtml).toContain("mailto:podiavaibhav@gmail.com");
+  });
+
+  it("renders the message form fields", () => {
+    expect(contactHtml).toContain('name="name"');
+    expect(contactHtml).toContain('name="email"');
+    expect(contactHtml).toContain('name="message"');
   });
 });

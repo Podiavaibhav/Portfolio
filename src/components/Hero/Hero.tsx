@@ -42,8 +42,16 @@ export function Hero() {
           <a className={styles.primary} href="#work">
             See my work
           </a>
-          <a className={styles.secondary} href="#contact">
+          <a className={styles.secondary} href="/contact">
             Get in touch
+          </a>
+          <a
+            className={styles.secondary}
+            href={site.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Resume
           </a>
         </div>
       </div>

@@ -1,48 +1,41 @@
 .chip {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  padding: 6px 10px;
+  min-height: 28px;
+  padding: 5px 9px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
+  background: rgb(10 11 13 / 55%);
+  color: var(--text-muted);
+  font-family: var(--font-mono), ui-monospace, "SFMono-Regular", monospace;
   font-size: 0.6875rem;
-  letter-spacing: 0.04em;
-}
-
-.linked {
-  position: relative;
-  padding-left: 24px;
-  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-align: left;
   transition:
     border-color var(--t-fast) var(--ease),
+    background var(--t-fast) var(--ease),
     color var(--t-fast) var(--ease);
 }
 
-.linked::before {
-  content: "";
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  transform: translateY(-50%);
-  background: var(--clean);
-  opacity: 0.7;
+.linked {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--clean) 18%, var(--border));
 }
 
-.linked:hover {
-  border-color: var(--clean);
+.chip:hover {
+  border-color: color-mix(in srgb, var(--clean) 45%, var(--border));
 }
 
-.linked[aria-pressed="true"] {
-  border-color: var(--clean);
+.linked:hover,
+.linked:focus-visible {
   color: var(--clean);
+  border-color: var(--clean);
+  background: rgb(200 255 62 / 8%);
 }
 
 @media (pointer: coarse) {
-  .linked {
-    min-height: 44px;
+  .chip {
+    min-height: 32px;
   }
 }

@@ -1,28 +1,36 @@
 .tile {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-top: 14px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 12px;
+  row-gap: 2px;
+  padding-top: 10px;
   border-top: 1px solid var(--border);
 }
 
 .value {
+  grid-row: 1 / span 2;
+  align-self: baseline;
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--clean);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .label {
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
   line-height: 1.45;
+  color: var(--text);
 }
 
 .note {
   color: var(--text-muted);
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
+  line-height: 1.5;
   letter-spacing: 0.04em;
   text-transform: none;
 }

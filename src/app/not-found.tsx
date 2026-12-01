@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
-import { pageSections } from "@/lib/sections";
+import { navSections } from "@/lib/sections";
 import { TopBar } from "@/components/TopBar/TopBar";
 import styles from "./not-found.module.css";
 
@@ -9,20 +9,34 @@ export default function NotFound() {
     <>
       <TopBar
         name={site.name}
-        sections={pageSections(site.visuals.length > 0)}
+        sections={navSections(site.visuals.length > 0)}
         home={false}
       />
-      <main id="content" className={styles.main}>
+      <main id="content" className={styles.main} tabIndex={-1}>
         <div className={`${styles.inner} container`}>
-          <p className={`mono ${styles.code}`}>404 / NOT FOUND</p>
-          <h1 className={styles.title}>This page is not part of the site.</h1>
+          <p className={`mono ${styles.code}`}>404 / page not found</p>
+          <h1 className={styles.title}>This page does not exist.</h1>
           <p className={styles.body}>
-            The link may be out of date. The work, experience and contact
-            details all live on the home page.
+            The address may be mistyped, or the page may have moved. Everything on
+            the site is one of the four places below.
           </p>
-          <Link className={styles.link} href="/">
-            Back to the home page
-          </Link>
+          <div className={styles.actions}>
+            <Link className={styles.primary} href="/">
+              Back to home
+            </Link>
+            <Link className={styles.secondary} href="/work">
+              Work
+            </Link>
+            <Link className={styles.secondary} href="/skills">
+              Skills
+            </Link>
+            <Link className={styles.secondary} href="/contact">
+              Contact
+            </Link>
+          </div>
+          <p className={`mono ${styles.hint}`}>
+            Project case studies live at /work/&lt;slug&gt;.
+          </p>
         </div>
       </main>
     </>

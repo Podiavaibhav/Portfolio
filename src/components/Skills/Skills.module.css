@@ -5,29 +5,83 @@
 
 .groups {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: clamp(28px, 4vw, 48px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 16px);
 }
 
 .group {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  padding: clamp(16px, 1.9vw, 22px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.groupHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
 }
 
 .groupTitle {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.groupIndex {
+  flex-shrink: 0;
   color: var(--text-muted);
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+}
+
+.groupNote {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  max-width: 62ch;
 }
 
 .items {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .note {
-  margin-top: clamp(32px, 4vw, 48px);
+  margin-top: clamp(20px, 2.6vw, 28px);
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
+}
+
+.noteLink {
+  color: var(--clean);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--clean) 40%, transparent);
+}
+
+.noteLink:hover {
+  text-decoration-color: var(--clean);
+}
+
+@media (max-width: 1000px) {
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .groups {
+    grid-template-columns: 1fr;
+  }
 }

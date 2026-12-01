@@ -33,7 +33,6 @@ async function main(): Promise<void> {
   if (site.visuals.length === 0) empty.push("visuals");
 
   const files = [
-    `public/${site.resumeFile}`,
     "public/og.png",
     ...site.experience.flatMap((entry) =>
       entry.certificate ? [`public/certificates/${entry.certificate.file}`] : [],

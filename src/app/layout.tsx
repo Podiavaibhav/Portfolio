@@ -7,6 +7,8 @@ import { site } from "@/content/site";
 import { SITE_URL } from "@/lib/siteUrl";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { NeuralField } from "@/components/NeuralField";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -82,6 +84,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${display.variable} ${body.variable} ${mono.variable}`}
     >
       <body>
+        <NeuralField />
+        <ScrollProgress />
         <SmoothScroll />
         <a className="skipLink" href="#content">
           Skip to content

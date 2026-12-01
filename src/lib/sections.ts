@@ -19,6 +19,13 @@ export function pageSections(hasVisuals: boolean): SectionRef[] {
   return entries.map((entry, position) => ({ ...entry, index: position + 1 }));
 }
 
+export function navSections(hasVisuals: boolean): SectionRef[] {
+  return pageSections(hasVisuals).filter(
+    (section) =>
+      section.id !== "work" && section.id !== "skills" && section.id !== "contact",
+  );
+}
+
 export function sectionLabel(section: SectionRef): string {
   return `${String(section.index).padStart(2, "0")} / ${section.name.toUpperCase()}`;
 }

@@ -1,0 +1,6 @@
+.canvas {
+  display: block;
+  width: 100%;
+  height: clamp(210px, 30vw, 320px);
+  background: var(--surface);
+}

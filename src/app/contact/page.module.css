@@ -1,0 +1,147 @@
+.main {
+  padding-block: clamp(32px, 5vw, 64px) clamp(64px, 8vw, 104px);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: clamp(28px, 4vw, 44px);
+  border-bottom: 1px solid var(--border);
+}
+
+.label {
+  color: var(--clean);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+}
+
+.title {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+}
+
+.intro {
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 72px);
+  padding-top: clamp(28px, 4vw, 48px);
+  align-items: start;
+}
+
+.formColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.columnLabel {
+  color: var(--text-muted);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(20px, 2.6vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.details .columnLabel {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.emailBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.email {
+  font-size: clamp(1.0625rem, 2.1vw, 1.35rem);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+  overflow-wrap: anywhere;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.email:hover {
+  border-bottom-color: var(--clean);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.links li {
+  border-bottom: 1px solid var(--border);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  color: var(--text-muted);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.link:hover {
+  color: var(--clean);
+}
+
+.linkText {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.linkLabel {
+  color: var(--text);
+  font-size: 0.9375rem;
+}
+
+.link:hover .linkLabel {
+  color: var(--clean);
+}
+
+.linkMeta {
+  color: var(--text-muted);
+  font-size: 0.5625rem;
+  letter-spacing: 0.06em;
+}
+
+.location {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

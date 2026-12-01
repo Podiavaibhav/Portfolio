@@ -181,14 +181,43 @@ export function HeroDetection() {
               ? colors.info
               : colors.noisy;
 
+        const x = box.x + travelX;
+        const y = box.y + travelY;
+        const w = Math.max(0, box.w);
+        const h = Math.max(0, box.h);
+
         context.globalAlpha = alpha;
         context.strokeStyle = tone;
-        context.strokeRect(
-          box.x + travelX + 0.75,
-          box.y + travelY + 0.75,
-          Math.max(0, box.w - 1.5),
-          Math.max(0, box.h - 1.5),
-        );
+        context.strokeRect(x + 0.75, y + 0.75, Math.max(0, w - 1.5), Math.max(0, h - 1.5));
+
+        if (enter > 0.55) {
+          const tick = Math.min(12, w * 0.18, h * 0.5);
+          context.lineWidth = 2;
+          context.beginPath();
+          context.moveTo(x, y + tick);
+          context.lineTo(x, y);
+          context.lineTo(x + tick, y);
+          context.moveTo(x + w - tick, y);
+          context.lineTo(x + w, y);
+          context.lineTo(x + w, y + tick);
+          context.moveTo(x + w, y + h - tick);
+          context.lineTo(x + w, y + h);
+          context.lineTo(x + w - tick, y + h);
+          context.moveTo(x + tick, y + h);
+          context.lineTo(x, y + h);
+          context.lineTo(x, y + h - tick);
+          context.stroke();
+          context.lineWidth = 1.5;
+
+          context.font = '500 9px "JetBrains Mono", ui-monospace, monospace';
+          context.fillStyle = tone;
+          context.globalAlpha = alpha * 0.8;
+          context.fillText(
+            `${frame.shape.label.toUpperCase()} ${frame.shape.conf.toFixed(2)}`,
+            x,
+            Math.max(11, y - 6),
+          );
+        }
       });
 
       context.globalAlpha = 1;

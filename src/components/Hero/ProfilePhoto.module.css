@@ -1,7 +1,7 @@
 .thumb {
   flex: none;
-  width: clamp(112px, 15vw, 184px);
-  height: clamp(112px, 15vw, 184px);
+  width: clamp(144px, 19vw, 248px);
+  height: clamp(144px, 19vw, 248px);
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 50%;
@@ -26,8 +26,8 @@
 
 @media (max-width: 560px) {
   .thumb {
-    width: 96px;
-    height: 96px;
+    width: 124px;
+    height: 124px;
   }
 }
 

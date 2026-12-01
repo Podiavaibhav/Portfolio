@@ -17,13 +17,6 @@
   border-left-color: var(--clean);
 }
 
-.image {
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
 .title {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   font-size: 1.125rem;

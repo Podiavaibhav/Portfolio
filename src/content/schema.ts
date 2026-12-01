@@ -33,9 +33,37 @@ const projectImageSchema = z.object({
   height: z.number().int().positive(),
 });
 
+const detailTableSchema = z.object({
+  columns: z.array(text).min(1),
+  rows: z.array(z.array(text).min(1)).min(1),
+});
+
+const detailBlockSchema = z.object({
+  heading: text,
+  body: z.array(text).optional(),
+  bullets: z.array(text).optional(),
+  table: detailTableSchema.optional(),
+  code: z
+    .object({
+      label: text,
+      body: text,
+    })
+    .optional(),
+});
+
+export const projectDetailSchema = z.object({
+  tagline: text,
+  overview: z.array(text).min(1),
+  metrics: z.array(statSchema),
+  blocks: z.array(detailBlockSchema).min(1),
+  motion: z.enum(["agent", "detect", "warehouse", "rl", "music", "color", "adtech"]),
+  motionCaption: text,
+});
+
 const projectSchema = z.object({
   slug,
   title: text,
+  domain: text,
   stack: z.array(text).min(1, "must list at least one technology"),
   featured: z.boolean(),
   blurb: z.string().trim(),
@@ -63,6 +91,7 @@ const projectSchema = z.object({
     )
     .optional(),
   headlineSpeedup: z.number().positive().optional(),
+  detail: projectDetailSchema,
   links: projectLinkSchema,
 });
 
@@ -108,6 +137,9 @@ export const siteSchema = z
     links: z.object({
       github: nullableUrl,
       linkedin: nullableUrl,
+      twitter: nullableUrl,
+      discord: nullableUrl,
+      instagram: nullableUrl,
     }),
     photo: z
       .union([
@@ -118,7 +150,7 @@ export const siteSchema = z
         z.null(),
       ])
       .optional(),
-    resumeFile: z.string().regex(/\.pdf$/i, "must be a PDF file name"),
+    resumeUrl: httpsUrl,
     hero: z.object({
       roleLine: text,
       headline: text,
@@ -135,6 +167,7 @@ export const siteSchema = z
     skills: z.array(
       z.object({
         group: text,
+        note: text.optional(),
         items: z.array(skillItemSchema).min(1, "must contain at least one skill"),
       }),
     ),
@@ -173,6 +206,8 @@ export const siteSchema = z
 
 export type Site = z.infer<typeof siteSchema>;
 export type Project = Site["projects"][number];
+export type ProjectDetail = Project["detail"];
+export type DetailBlock = ProjectDetail["blocks"][number];
 export type Experience = Site["experience"][number];
 export type SkillGroup = Site["skills"][number];
 export type SkillItem = SkillGroup["items"][number];

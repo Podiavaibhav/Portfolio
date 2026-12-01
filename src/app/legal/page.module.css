@@ -1,0 +1,93 @@
+.main {
+  padding-block: clamp(32px, 5vw, 64px) clamp(64px, 8vw, 104px);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: clamp(28px, 4vw, 44px);
+  border-bottom: 1px solid var(--border);
+}
+
+.label {
+  color: var(--clean);
+  font-size: 0.6875rem;
+}
+
+.title {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2rem, 4.6vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.intro {
+  color: var(--text-muted);
+  max-width: 66ch;
+}
+
+.updated {
+  color: var(--text-muted);
+  font-size: 0.625rem;
+}
+
+.body {
+  display: grid;
+  gap: clamp(28px, 3.6vw, 40px);
+  padding-top: clamp(28px, 4vw, 44px);
+  max-width: 78ch;
+}
+
+.block {
+  display: grid;
+  gap: 10px;
+}
+
+.blockTitle {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.paragraph {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.link {
+  color: var(--clean);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--clean) 40%, transparent);
+}
+
+.link:hover {
+  text-decoration-color: var(--clean);
+}
+
+.footerNote {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(36px, 5vw, 56px);
+  padding-top: clamp(20px, 3vw, 28px);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.footerLink {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footerLink:hover {
+  color: var(--clean);
+}

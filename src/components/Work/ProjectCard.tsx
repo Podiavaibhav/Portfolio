@@ -6,17 +6,6 @@ import styles from "./ProjectCard.module.css";
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <HighlightTarget slug={project.slug} id={project.slug} className={styles.card}>
-      {project.image ? (
-        <img
-          className={styles.image}
-          src={project.image.src}
-          alt={project.image.alt}
-          width={project.image.width}
-          height={project.image.height}
-          loading="lazy"
-          decoding="async"
-        />
-      ) : null}
       <h3 className={styles.title}>{project.title}</h3>
       <ul className={styles.stack}>
         {project.stack.map((technology) => (
@@ -31,7 +20,7 @@ export function ProjectCard({ project }: { project: Project }) {
           <li key={bullet}>{bullet}</li>
         ))}
       </ul>
-      <ProjectLinks links={project.links} />
+      <ProjectLinks links={project.links} slug={project.slug} />
     </HighlightTarget>
   );
 }

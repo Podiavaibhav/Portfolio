@@ -1,5 +1,7 @@
 import type { z } from "zod";
+import { projectDetails } from "./details.ts";
 import { siteSchema } from "./schema.ts";
+import { skills } from "./skills.ts";
 
 const content: z.input<typeof siteSchema> = {
   name: "Vaibhav Deep Singh",
@@ -9,12 +11,16 @@ const content: z.input<typeof siteSchema> = {
   links: {
     github: "https://github.com/podiavaibhav",
     linkedin: "https://www.linkedin.com/in/podiavaibhav",
+    twitter: "https://x.com/vaibhavpodia",
+    discord: "https://discord.com/users/1268132178349391974",
+    instagram: "https://www.instagram.com/re_vaibhav/",
   },
   photo: {
     src: "/profile/vaibhav.jpg",
     alt: "Portrait of Vaibhav Deep Singh",
   },
-  resumeFile: "Vaibhav_Deep_Singh_Resume.pdf",
+  resumeUrl:
+    "https://drive.google.com/file/d/1tB6bCRZWKxvdvdMKFSiZmIOTIvfLRX_S/view?usp=sharing",
   hero: {
     roleLine: "SOFTWARE / RESEARCH / ENGINEERING",
     headline:
@@ -30,16 +36,59 @@ const content: z.input<typeof siteSchema> = {
   },
   projects: [
     {
+      slug: "vantage-adnet",
+      title: "Vantage",
+      domain: "Full-stack",
+      stack: [
+        "C#",
+        ".NET 10",
+        "ASP.NET Core",
+        "Vue 3",
+        "TypeScript",
+        "SQL Server",
+        "RabbitMQ",
+        "Docker",
+        "ELK",
+      ],
+      featured: true,
+      blurb:
+        "A production-grade, multi-tenant advertising campaign management and analytics platform: row-level security, real-time event ingestion, three attribution models, and an AI assistant on Qwen, running as one Docker Compose stack.",
+      bullets: [
+        "Built a .NET 10 and ASP.NET Core API on SQL Server with EF Core, JWT role-based access and database-level row-level security, plus a full campaign lifecycle from draft to archived with optimistic concurrency.",
+        "Streamed impressions, clicks and conversions through RabbitMQ into an idempotent background worker with retries and dead-letter handling, deduplicating 100K load-tested events with zero duplicates.",
+        "Shipped a Vue 3 dashboard with ECharts trends and parallel prefetching on login, a FastAPI attribution service with three models, an Ask Vantage assistant on Qwen via Groq, and 122+ tests across backend, attribution, frontend and E2E suites.",
+      ],
+      stats: [
+        {
+          value: "122+",
+          label: "automated tests across backend, attribution, frontend and E2E suites",
+          note: "109 backend, 13 attribution, 18 frontend",
+        },
+        {
+          value: "100K",
+          label: "events load-tested through the queue with zero duplicates",
+          note: "k6 run against the full stack",
+        },
+      ],
+      mapResults: null,
+      detail: projectDetails["vantage-adnet"],
+      links: {
+        repo: "https://github.com/Podiavaibhav/ADNET",
+        live: "https://vantage-five-beta-43.vercel.app",
+      },
+    },
+    {
       slug: "annotation-qa",
       title: "Annotation QA and Automated Dataset Cleaning",
+      domain: "Computer Vision",
       stack: ["Python", "PyTorch", "YOLOv8"],
       featured: true,
       blurb:
         "Finds wrong bounding boxes in an object-detection dataset and repairs them, then measures how much model accuracy the repair wins back.",
       bullets: [
-        "Engineered an end-to-end deep learning pipeline for annotation auditing using synthetic noise injection, out-of-fold detection and YOLOv8-based dataset cleaning.",
-        "Benchmarked YOLOv8n across 3 training seeds, recovering 53.6% of mAP50 performance loss caused by synthetic annotation noise.",
-        "Achieved 71.8-82.9% detection recall across missing labels, class flips, localization errors & duplicates.",
+        "Built an annotation-audit pipeline with synthetic noise injection, out-of-fold detection and YOLOv8-based cleaning.",
+        "Benchmarked YOLOv8n over 3 seeds, recovering 53.6% of the mAP50 loss from synthetic noise.",
+        "Reached 71.8-82.9% detection recall across missing labels, class flips, localization errors and duplicates.",
       ],
       stats: [
         {
@@ -55,6 +104,7 @@ const content: z.input<typeof siteSchema> = {
         },
       ],
       mapResults: null,
+      detail: projectDetails["annotation-qa"],
       links: {
         repo: "https://github.com/podiavaibhav/annotation-qa-yolo",
         live: null,
@@ -63,14 +113,15 @@ const content: z.input<typeof siteSchema> = {
     {
       slug: "ecommerce-warehouse",
       title: "E-commerce Analytics Warehouse",
+      domain: "Data Engineering",
       stack: ["PostgreSQL", "Python", "SQL"],
       featured: true,
       blurb:
         "A star-schema PostgreSQL warehouse with analytical SQL, and a benchmark of what indexes and materialized views do to query time.",
       bullets: [
-        "Built a star-schema data warehouse with 445K+ sales records and 60K customers; automated synthetic data generation and PostgreSQL ingestion using Python and psycopg2.",
-        "Developed advanced SQL analytics using CTEs, window functions, and aggregations for cohort retention, RFM segmentation, revenue trends, and moving-average anomaly detection.",
-        "Implemented B-tree/composite indexing and materialized views; benchmarked query performance using execution plans and median runtimes, achieving up to 186.8x query speedup.",
+        "Built a star-schema warehouse with 445K+ sales records and 60K customers, loaded with Python and psycopg2.",
+        "Wrote CTE and window-function analytics for cohort retention, RFM segments, revenue trends and moving-average anomalies.",
+        "Added B-tree and composite indexes plus materialized views, reaching up to 186.8x query speedup.",
       ],
       stats: [
         {
@@ -94,6 +145,7 @@ const content: z.input<typeof siteSchema> = {
         height: 675,
       },
       benchmark: [],
+      detail: projectDetails["ecommerce-warehouse"],
       links: {
         repo: "https://github.com/podiavaibhav/ecom-warehouse",
         live: null,
@@ -102,14 +154,27 @@ const content: z.input<typeof siteSchema> = {
     {
       slug: "rl-framework",
       title: "Reinforcement Learning Experiment Framework",
+      domain: "Machine Learning",
       stack: ["Python", "NumPy", "Matplotlib"],
       featured: true,
-      blurb: "",
+      blurb:
+        "Tabular Q-learning experiments on custom stochastic MDPs, comparing epsilon-greedy exploration across random environments.",
       bullets: [
-        "Implemented tabular Q-learning with a custom stochastic MDP generator; evaluated epsilon-greedy exploration across configurable state-action spaces and visualized learning curves and reward trajectories using NumPy and Matplotlib.",
-        "Compared epsilon-greedy exploration at 0.05, 0.1 and 0.3 across randomly generated MDPs, plotting average reward over 500 episodes for each setting.",
+        "Implemented tabular Q-learning with a custom stochastic MDP generator and configurable state-action spaces.",
+        "Compared epsilon-greedy rates of 0.05, 0.1 and 0.3 across random MDPs, plotting average reward over 500 episodes.",
       ],
-      stats: [],
+      stats: [
+        {
+          value: "500",
+          label: "episodes per learning curve",
+          note: "average reward, per exploration rate",
+        },
+        {
+          value: "0.1",
+          label: "exploration rate that converged highest",
+          note: "around 27 average reward, above 0.05 and 0.3",
+        },
+      ],
       image: {
         src: "/visuals/rl-learning-curve.png",
         alt: "Learning curves titled Q-Learning Performance on Random MDPs: average reward over 500 episodes for exploration rates 0.05, 0.1 and 0.3. The 0.1 curve climbs the highest, around 27, while 0.3 stays the lowest, just under 20.",
@@ -118,6 +183,7 @@ const content: z.input<typeof siteSchema> = {
         width: 1200,
         height: 750,
       },
+      detail: projectDetails["rl-framework"],
       links: {
         repo: "https://github.com/podiavaibhav/rl-mdp-experiments",
         live: null,
@@ -126,14 +192,15 @@ const content: z.input<typeof siteSchema> = {
     {
       slug: "jigeesha-music",
       title: "Jigeesha Music — Classical Music Platform",
+      domain: "Full-stack",
       stack: ["Next.js", "Supabase", "Tailwind CSS", "shadcn/ui", "TypeScript"],
       featured: true,
       blurb:
-        "A production music platform for a classical vocalist: a searchable song library with a persistent player, favourites and queues, ratings and moderated comments, a parallax gallery and a full admin dashboard.",
+        "A production music platform for a classical vocalist: searchable song library, persistent player, favourites, ratings, moderated comments and a full admin dashboard.",
       bullets: [
-        "Built a full-stack classical music platform on Next.js 15 and Supabase with song search and sorting, a persistent global player, favourites, request queues, star ratings and moderated comments.",
-        "Modelled the data in PostgreSQL through Supabase migrations with row-level security for songs, comments, ratings, likes and profiles, and exposed it through App Router API routes.",
-        "Shipped an admin dashboard for songs, users, comments, analytics and site settings, a parallax gallery and PWA install support on a shadcn/ui and Tailwind interface.",
+        "Built the platform on Next.js 15 and Supabase with song search, a persistent global player, favourites, queues and ratings.",
+        "Modelled songs, comments, ratings, likes and profiles in PostgreSQL with row-level security, exposed through App Router API routes.",
+        "Shipped an admin dashboard, parallax gallery and PWA install support on a shadcn/ui and Tailwind interface.",
       ],
       stats: [],
       image: {
@@ -144,6 +211,7 @@ const content: z.input<typeof siteSchema> = {
         width: 1600,
         height: 861,
       },
+      detail: projectDetails["jigeesha-music"],
       links: {
         repo: "https://github.com/podiavaibhav/jigeesha-music",
         live: "https://v0-music-catalog-website-ten.vercel.app",
@@ -152,14 +220,15 @@ const content: z.input<typeof siteSchema> = {
     {
       slug: "dominant-color",
       title: "Dominant Color Extraction with K-Means",
+      domain: "Computer Vision",
       stack: ["Python", "OpenCV", "scikit-learn", "NumPy", "Matplotlib"],
       featured: true,
       blurb:
         "Clusters every pixel of an image with K-Means, then ranks the resulting colours by how much of the image they actually cover.",
       bullets: [
-        "Built an image colour-analysis pipeline in Python that loads images with OpenCV, reshapes every pixel into an RGB matrix and clusters them with scikit-learn K-Means to extract dominant colours.",
-        "Ranked cluster centroids by assigned pixel count and produced proportional palette visualizations with Matplotlib, reporting each colour as RGB, HEX, pixel count and percentage.",
-        "On a 2,666,000-pixel test image with 5 clusters, the leading centroid covered 45.01% of pixels, and the remaining four covered 18.38%, 14.63%, 14.59% and 7.38%.",
+        "Built a Python pipeline that reshapes every pixel into an RGB matrix and clusters it with scikit-learn K-Means.",
+        "Ranked centroids by pixel count and drew proportional palettes with RGB, HEX, count and percentage.",
+        "On a 2,666,000-pixel image with 5 clusters, the dominant colour covered 45.01% of pixels.",
       ],
       stats: [
         {
@@ -181,6 +250,7 @@ const content: z.input<typeof siteSchema> = {
         width: 1400,
         height: 1117,
       },
+      detail: projectDetails["dominant-color"],
       links: {
         repo: "https://github.com/podiavaibhav/Dormant-Color",
         live: null,
@@ -222,84 +292,7 @@ const content: z.input<typeof siteSchema> = {
       certificate: null,
     },
   ],
-  skills: [
-    {
-      group: "Programming Languages",
-      items: [
-        {
-          name: "Python",
-          usedIn: [
-            "annotation-qa",
-            "ecommerce-warehouse",
-            "rl-framework",
-            "iit-roorkee",
-            "iit-bhubaneswar",
-          ],
-        },
-        { name: "Java" },
-        { name: "C/C++" },
-        { name: "JavaScript" },
-        { name: "TypeScript" },
-        { name: "SQL", usedIn: ["ecommerce-warehouse"] },
-      ],
-    },
-    {
-      group: "AI/ML",
-      items: [
-        { name: "Deep Learning" },
-        {
-          name: "Computer Vision",
-          usedIn: ["annotation-qa", "iit-roorkee", "iit-bhubaneswar"],
-        },
-        { name: "CNNs" },
-        { name: "NLP" },
-        { name: "PyTorch", usedIn: ["annotation-qa"] },
-        { name: "Scikit-learn" },
-        { name: "YOLOv8", usedIn: ["annotation-qa"] },
-        { name: "OpenCV", usedIn: ["iit-roorkee", "iit-bhubaneswar"] },
-        { name: "NumPy", usedIn: ["rl-framework"] },
-        { name: "Pandas" },
-        { name: "Matplotlib", usedIn: ["rl-framework"] },
-        { name: "K-Means", usedIn: ["iit-roorkee"] },
-        { name: "Reinforcement Learning (Q-learning)", usedIn: ["rl-framework"] },
-        { name: "Model Evaluation", usedIn: ["annotation-qa"] },
-      ],
-    },
-    {
-      group: "Databases and DevOps",
-      items: [
-        { name: "PostgreSQL", usedIn: ["ecommerce-warehouse"] },
-        { name: "Supabase", usedIn: ["jigeesha-music"] },
-        { name: "MongoDB" },
-        { name: "Git" },
-        { name: "GitHub" },
-        { name: "Docker" },
-        { name: "Linux" },
-        { name: "Jupyter" },
-      ],
-    },
-    {
-      group: "Backend and Frameworks",
-      items: [
-        { name: "Next.js", usedIn: ["jigeesha-music"] },
-        { name: "React.js" },
-        { name: "Express.js" },
-        { name: "Prisma ORM" },
-        { name: "REST APIs" },
-        { name: "UI/UX" },
-      ],
-    },
-    {
-      group: "Design Tools",
-      items: [
-        { name: "Blender", usedIn: ["iisc-bangalore"] },
-        { name: "Photoshop", usedIn: ["iisc-bangalore"] },
-        { name: "Figma" },
-        { name: "Canva" },
-        { name: "After Effects" },
-      ],
-    },
-  ],
+  skills,
   visuals: [],
 };
 
